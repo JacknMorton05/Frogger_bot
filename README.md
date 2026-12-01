@@ -1,0 +1,1 @@
+frogger bot to play frogger for you on the happyhopper.org url. its a chrome browser extension. to install you must download and extract the zip, go to google extensions, turn on developer mode, click load unpacked, then put the content file into the browser. from there just go to the happyhopper.org website and activate the browser with the screen tabbed in. 
