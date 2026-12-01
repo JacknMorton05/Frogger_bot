@@ -1,0 +1,62 @@
+FROGGER AUTOPILOT v0.1.11 — TEST REPORT
+Date: 2026-11-29
+
+SCOPE
+Offline code verification, recorded-video replay and simplified synthetic
+river scenarios. No live automation against happyhopper.org was possible.
+Synthetic or replayed results cannot guarantee actual gameplay survival.
+
+1. ROUTE REGRESSIONS (tests/test_0111.js)
+- Strict top-home alignment rejects early hops, accepts centered hops.
+- A fly remains a usable home target.
+- Emergency river escape does not select a stationary wait when an inward
+  move is known to be supported.
+- A frog may not wrap to the opposite side of the board with a log.
+- Far-left home can be entered directly when centered.
+- From the median, the bot deliberately stages left for the difficult home;
+  it moves right from the extreme left bank to avoid a lethal launch.
+- Untracked destination platforms aren't treated as valid support.
+- Recorded menu and gameplay frame fixtures remain recognized.
+- 2,000 dense simulated platform scenes: mean ~4.1 ms/route on this machine;
+  true Chrome timing depends on CPU and capture dimensions.
+
+2. RANDOM RIVER STRESS (tests/test_stress_0111.js)
+- 10,000 deterministic generated states (mixture of supported/untracked
+  logs and turtles; varying positions, goals and movement speeds).
+- Moves proposed: 5,715.
+- Proposed out-of-bounds/unsupported destination: 0.
+- Invalid home destinations: 0. Planner exceptions: 0.
+- 723 median stages left when far-left home remained open.
+These scenarios model geometry only; they do not model diving animations,
+actual deaths, complete rounds or input timing jitter.
+
+3. RECORDED-FRAME COMPARISON (tests/test_replay_0111.js)
+- 593 frames at 2 frames/s, from three user-provided gameplay clips.
+- A living frog was detected on 441 of these frames.
+- 303 frames showed a living frog in the river or safe median.
+- Near-edge no-action decisions: v0.1.10 = 18; v0.1.11 = 16.
+- Out-of-bounds proposed destinations in both versions = 0.
+This comparison uses old gameplay footage. It is not a counterfactual live
+simulation: new moves do not change subsequent recorded positions.
+
+4. RESTART INPUT TESTS (tests/test_click_0111.js; test_restart_clicks.js)
+- Reproduced v0.1.10 refusing to click with document.hasFocus() false even
+  when the game tab and browser window were eligible.
+- New build delivers mouseMoved/Pressed/Released at scaled coordinates,
+  preserves a separate genuine window-focus gate and rejects unsupported
+  click reasons.
+- Chromium headless test (tests/test_real_chromium_click.py) sent a full CDP
+  pointer gesture into a local embedded iframe; one actual page click fired.
+- The result does not guarantee that Happy Hopper's own iframe and button
+  handlers accept it. The HUD now surfaces input acceptance vs detection.
+
+5. OTHER CHECKS
+- Original v0.1.10 startup/capture/frame-timing regression tests pass.
+- No duplicate in-flight key in the 300-frame controller simulation.
+- ZIP checked for corruption; JavaScript syntax checked with Node.
+
+KNOWN LIMITATIONS / NEXT LIVE MILESTONES
+- Confirm that automatic OK and Play Game input actually change the screens.
+- Fill all five homes and observe whether level 2 is recognized.
+- Recheck offscreen frog/obscured-log tracking during crowded or rapid play.
+- Measure real successful hops, deaths per round and home-completion rate.

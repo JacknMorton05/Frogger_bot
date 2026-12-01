@@ -1,0 +1,36 @@
+{
+  "manifest_version": 3,
+  "name": "Frogger Autopilot (Experimental)",
+  "version": "0.1.11",
+  "description": "Survival-first Frogger autopilot with seven-step predictive river routing and verified restart gestures.",
+  "minimum_chrome_version": "116",
+  "permissions": [
+    "activeTab",
+    "debugger",
+    "tabCapture",
+    "offscreen"
+  ],
+  "host_permissions": [
+    "https://happyhopper.org/*",
+    "https://www.happyhopper.org/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_title": "Frogger Autopilot",
+    "default_popup": "popup.html"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://happyhopper.org/*",
+        "https://www.happyhopper.org/*"
+      ],
+      "js": [
+        "hud.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ]
+}

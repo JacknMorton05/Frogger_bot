@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Frogger Autopilot</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="popup">
+  <header>
+    <div class="brand-mark">🐸</div>
+    <div>
+      <h1>Frogger Autopilot</h1>
+      <p class="sub">Experimental · survival-first</p>
+    </div>
+  </header>
+
+  <div id="siteState" class="notice">Checking active tab…</div>
+
+  <div class="controls">
+    <button id="startBtn" class="primary" disabled>Start automatic play</button>
+    <button id="stopBtn" class="secondary" disabled>Stop bot</button>
+  </div>
+
+  <label class="boxes-option"><input id="boxes" type="checkbox"> Draw debug boxes (optional)</label>
+  <section class="status-card">
+    <div class="status-head">
+      <span class="dot" id="statusDot"></span>
+      <strong id="statusTitle">Not running</strong>
+    </div>
+    <p id="statusText">Open Happy Hopper and start a game before starting the bot.</p>
+    <dl class="diagnostics">
+      <dt>Tab capture</dt><dd id="captureState">Off</dd>
+      <dt>Frames analyzed</dt><dd id="analyzed">0</dd>
+      <dt>Vision updates received</dt><dd id="received">0</dd>
+      <dt>HUD updates drawn</dt><dd id="rendered">0</dd>
+      <dt>Frame source</dt><dd id="frameMode">—</dd>
+    </dl>
+  </section>
+
+  <section class="tips">
+    <h2>Before starting</h2>
+    <ul>
+      <li>Start a Frogger round and keep the game tab visible.</li>
+      <li>Close DevTools (F12); Chrome won't let this extension and DevTools control the same tab simultaneously.</li>
+      <li>Keep the tab active while the bot plays.</li>
+    </ul>
+  </section>
+
+  <footer>
+    <span>v0.1.11</span>
+    <a href="README.txt" target="_blank">Setup & limitations</a>
+  </footer>
+  <script src="popup.js"></script>
+</body>
+</html>
